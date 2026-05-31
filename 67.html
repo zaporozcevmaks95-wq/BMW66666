@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>BMW Russia Official | Каталог</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafd;
+            --text-primary: #1c2e3a;
+            --text-secondary: #5a6874;
+            --card-bg: #ffffff;
+            --card-border: #eef2f8;
+            --accent: #1e88e5;
+            --accent-dark: #0d47a1;
+            --placeholder-bg: linear-gradient(145deg, #2c3e66, #1a2a4a);
+            --header-bg: rgba(10, 14, 23, 0.85);
+            --star-color: #ffc107;
+        }
+        body.dark {
+            --bg-primary: #121212;
+            --bg-secondary: #1e1e2a;
+            --text-primary: #e0e0e0;
+            --text-secondary: #a0a0b0;
+            --card-bg: #1e1e2a;
+            --card-border: #2a2a3a;
+            --placeholder-bg: linear-gradient(145deg, #1a2a3a, #0a1520);
+            --header-bg: rgba(10, 12, 18, 0.95);
+        }
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: background 0.2s, color 0.2s;
+            scroll-behavior: smooth;
+            font-size: 16px;
+            line-height: 1.5;
+            font-weight: 400;
+        }
+        body.modal-open, html.modal-open {
+            overflow: hidden;
+            position: fixed;
+            width: 100%;
+            height: 100%;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+        /* ========== HEADER ========== */
+        .main-header {
+            background: var(--header-bg);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(255,255,255,0.08);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+        }
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 12px 32px;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+        .logo-main {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+        .logo-main i { font-size: 32px; color: #fff; }
+        .logo-main span {
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: white;
+        }
+        .nav-links { display: flex; gap: 32px; align-items: center; }
+        .nav-item { position: relative; }
+        .nav-item > a {
+            color: #f0f0f0;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.02em;
+            padding: 8px 0;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+        .nav-item > a i { font-size: 0.7rem; }
+        .nav-item > a:hover { color: var(--accent); }
+        .nav-item > a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.2s;
+        }
+        .nav-item > a:hover::after { width: 100%; }
+        .dropdown-menu {
+            position: absolute;
+            top: 40px;
+            left: -12px;
+            background: #0a0e12;
+            border-radius: 12px;
+            padding: 10px 0;
+            min-width: 210px;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.2s, visibility 0.2s;
+            border: 1px solid rgba(255,255,255,0.1);
+            z-index: 100;
+        }
+        .nav-item:hover .dropdown-menu { opacity: 1; visibility: visible; }
+        .dropdown-menu a {
+            display: block;
+            padding: 8px 20px;
+            color: #ddd;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: 0.1s;
+            cursor: pointer;
+        }
+        .dropdown-menu a:hover { background: var(--accent); color: white; }
+        .nav-icons { display: flex; align-items: center; gap: 20px; }
+        .nav-icons i { color: white; font-size: 1.2rem; cursor: pointer; transition: color 0.2s; }
+        .nav-icons i:hover { color: var(--accent); }
+        .auth-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.4);
+            border-radius: 40px;
+            color: white;
+            padding: 6px 18px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.3px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .auth-btn:hover { background: var(--accent); border-color: var(--accent); transform: translateY(-1px); }
+        .theme-toggle {
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+        .theme-toggle:hover { background: rgba(255,255,255,0.2); }
+        .home-btn {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            border-radius: 40px;
+            padding: 5px 14px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+        }
+        .home-btn:hover { background: rgba(255,255,255,0.1); }
+        @media (max-width: 900px) { .nav-links { display: none; } }
+
+        /* ========== ОСНОВНЫЕ СТИЛИ КАРТОЧЕК ========== */
+        .choose-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin: 40px 0 40px 0;
+        }
+        .choose-card {
+            background: #0a1520;
+            color: white;
+            text-align: center;
+            padding: 28px 16px;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: 1px solid rgba(255,255,255,0.08);
+            box-shadow: 0 6px 14px rgba(0,0,0,0.05);
+        }
+        .choose-card i { font-size: 36px; margin-bottom: 12px; }
+        .choose-card h3 { font-size: 1.2rem; font-weight: 600; margin-bottom: 6px; }
+        .choose-card p { font-size: 0.85rem; opacity: 0.7; }
+        .choose-card:hover {
+            transform: translateY(-3px);
+            background: #0f1f30;
+            box-shadow: 0 12px 24px rgba(0,0,0,0.15);
+            border-color: var(--accent);
+        }
+        .choose-card:hover i { transform: scale(1.05); color: var(--accent); }
+        @media (max-width: 860px) { .choose-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; } }
+        @media (max-width: 560px) { .choose-grid { grid-template-columns: 1fr; } }
+
+        .accessories-grid, .models-grid, .offers-grid, .used-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
+            gap: 32px;
+            margin: 48px 0;
+        }
+        .accessory-card, .model-card, .offer-card, .used-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 1px solid var(--card-border);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .accessory-img, .model-img, .offer-img, .used-img {
+            height: 220px;
+            background-size: cover;
+            background-position: center;
+            background-color: #0a1520;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border-bottom: 3px solid var(--accent);
+        }
+        .info {
+            padding: 8px 20px 20px 20px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .info h3 { font-size: 1.2rem; font-weight: 700; letter-spacing: -0.3px; margin: 0; }
+        .price { 
+            font-size: 1.5rem; 
+            font-weight: 800; 
+            color: var(--accent); 
+            margin-top: 8px;
+            letter-spacing: -0.5px;
+        }
+        .car-specs-mini {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 8px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+        .car-specs-mini i { width: 18px; color: var(--accent); }
+        .offer-link {
+            margin-top: 12px;
+            color: var(--accent);
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-block;
+        }
+        .offer-link:hover { transform: translateX(4px); color: var(--accent-dark); }
+        .accessory-card:hover, .model-card:hover, .offer-card:hover, .used-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.3);
+            border-color: var(--accent);
+        }
+        .accessory-card:hover .accessory-img, .model-card:hover .model-img,
+        .offer-card:hover .offer-img, .used-card:hover .used-img { border-bottom-color: #ff9800; }
+        .accessories-section { margin-top: 60px; }
+        .accessory-cats { margin-bottom: 40px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+        /* ========== БЛОК ОТЗЫВОВ ========== */
+        .reviews-section {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 40px;
+            margin: 60px 0 40px;
+        }
+        .rating-summary {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--card-border);
+        }
+        .rating-stars { font-size: 2rem; color: var(--star-color); }
+        .rating-number { font-size: 3rem; font-weight: 800; margin-right: 8px; }
+        .filter-buttons { display: flex; gap: 12px; }
+        .filter-btn {
+            background: transparent;
+            border: 1px solid var(--card-border);
+            border-radius: 40px;
+            padding: 6px 16px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-weight: 500;
+        }
+        .filter-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        .review-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 24px;
+            border: 1px solid var(--card-border);
+            transition: 0.2s;
+        }
+        .review-card:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(0,0,0,0.1); }
+        .review-text { font-style: italic; margin-bottom: 12px; }
+        .review-author { font-weight: 700; margin-top: 8px; color: var(--accent); }
+        .review-stars { color: var(--star-color); margin-top: 8px; font-size: 0.9rem; }
+        .load-more-btn { text-align: center; margin-top: 30px; }
+
+        /* ========== МОДАЛЬНЫЕ ОКНА ========== */
+        .modal, .modal-bank {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.85);
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal.active, .modal-bank.active { display: flex; }
+        .modal-content {
+            background: var(--bg-primary);
+            max-width: 1100px;
+            width: 95%;
+            border-radius: 24px;
+            padding: 24px;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            position: relative;
+        }
+        .close-modal-btn {
+            position: absolute;
+            top: 20px;
+            right: 24px;
+            font-size: 32px;
+            background: rgba(0,0,0,0.5);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: 0.2s;
+            z-index: 20;
+            border: none;
+        }
+        .close-modal-btn:hover { background: var(--accent); transform: scale(1.05); }
+        .car-detail-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        .car-image-view {
+            background: #0a0e12;
+            border-radius: 20px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 300px;
+        }
+        .car-detail-img {
+            width: 100%;
+            height: auto;
+            max-height: 350px;
+            min-height: 300px;
+            object-fit: contain;
+            display: block;
+        }
+        .car-info-panel { display: flex; flex-direction: column; gap: 16px; }
+        .car-title { font-size: 1.8rem; font-weight: 800; margin-bottom: 4px; }
+        .car-price { font-size: 1.7rem; font-weight: 800; color: var(--accent); }
+        .specs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px 20px;
+            background: var(--bg-secondary);
+            padding: 16px;
+            border-radius: 20px;
+            margin: 8px 0;
+            font-size: 0.9rem;
+        }
+        .spec-item { display: flex; justify-content: space-between; border-bottom: 1px dashed var(--card-border); padding-bottom: 6px; }
+        .spec-label { font-weight: 600; color: var(--text-secondary); }
+        .spec-value { font-weight: 700; }
+        .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; margin: 8px 0; }
+        .btn-dark, .btn-outline {
+            padding: 10px 20px;
+            border-radius: 40px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+            text-align: center;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+        .btn-dark { background: #000; color: white; border: none; }
+        .btn-dark:hover { background: var(--accent); transform: translateY(-2px); }
+        .btn-outline { background: transparent; border: 1px solid var(--card-border); color: var(--text-primary); }
+        .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+        .similar-cars { margin-top: 12px; }
+        .similar-title { font-weight: 700; font-size: 1.1rem; margin-bottom: 10px; }
+        .similar-list {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            min-height: 150px;
+        }
+        .similar-item {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 8px;
+            min-width: 140px;
+            cursor: pointer;
+            text-align: center;
+        }
+        .similar-item:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .similar-item img { width: 100%; height: 80px; object-fit: cover; border-radius: 10px; margin-bottom: 6px; background: #0a1520; }
+        .similar-item span { font-weight: 600; font-size: 0.8rem; display: block; }
+        .similar-item .similar-price { font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+        .booking-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .offer-detail-img {
+            background-size: cover;
+            background-position: center;
+            border-radius: 20px;
+        }
+        #offerDetailModal .modal-content {
+            max-width: 600px;
+            padding: 24px;
+        }
+        .service-cost {
+            background: linear-gradient(135deg, #1a1a2a, #0a0a15);
+            color: white;
+            padding: 20px;
+            border-radius: 16px;
+            margin: 16px 0;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .service-package {
+            background: var(--bg-secondary);
+            border-left: 4px solid var(--accent);
+            padding: 16px;
+            border-radius: 12px;
+            margin: 12px 0;
+        }
+        .m-performance-text {
+            background: linear-gradient(135deg, #1a1a2a, #0d0d1a);
+            color: #ff9800;
+            padding: 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        @media (max-width: 860px) {
+            .car-detail-grid { grid-template-columns: 1fr; gap: 16px; }
+            .car-image-view { min-height: 220px; }
+            .car-detail-img { max-height: 260px; min-height: 220px; }
+            .specs-grid { grid-template-columns: 1fr; }
+            .modal-content { padding: 16px; }
+            .close-modal-btn { top: 12px; right: 16px; width: 32px; height: 32px; font-size: 24px; }
+        }
+
+        /* ========== ОСТАЛЬНЫЕ СТИЛИ ========== */
+        .hero-slider { height: 100vh; position: relative; overflow: hidden; }
+        .slide { position: absolute; width: 100%; height: 100%; background-size: cover; background-position: center; opacity: 0; transition: opacity 1s; display: flex; align-items: flex-end; padding-bottom: 100px; background-color: #1a344d; }
+        .slide.active { opacity: 1; z-index: 1; }
+        .slide-content { color: white; margin-left: 8%; text-shadow: 0 2px 8px rgba(0,0,0,0.4); }
+        .slide-content h2 { font-size: 3.2rem; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 16px; }
+        .btn-bmw { background: #000; border: none; color: white; padding: 10px 28px; border-radius: 40px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; margin-top: 16px; transition: 0.2s; }
+        .btn-bmw:hover { background: var(--accent); box-shadow: 0 0 12px var(--accent); transform: translateY(-1px); }
+        .slider-controls { position: absolute; bottom: 30px; right: 40px; display: flex; gap: 12px; z-index: 2; }
+        .slider-dot { width: 40px; height: 2px; background: rgba(255,255,255,0.5); cursor: pointer; transition: 0.2s; }
+        .slider-dot.active-dot { background: white; width: 60px; }
+        .values-block { background: var(--bg-primary); padding: 2.5rem; text-align: center; border-bottom: 1px solid var(--card-border); }
+        .values-row { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .values-slogan { margin: 1.5rem 0; color: var(--text-primary); }
+        body.dark .values-slogan { color: #e0e0e0; }
+        .badge-used { background: #ff9800; color: #000; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; margin-left: 8px; }
+        .badge-new { background: var(--accent); color: white; padding: 2px 8px; border-radius: 20px; font-size: 0.7rem; font-weight: 600; margin-left: 8px; }
+        .form-section { background: var(--bg-secondary); border-radius: 24px; padding: 36px; margin: 40px 0; border: 1px solid var(--card-border); }
+        .form-grid-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        input, select, textarea { width: 100%; padding: 12px 16px; border-radius: 16px; border: 1px solid var(--card-border); background: var(--bg-primary); color: var(--text-primary); font-family: 'Manrope', sans-serif; font-size: 0.95rem; }
+        .btn-submit { background: #000; border: none; color: white; padding: 10px 28px; border-radius: 40px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; margin-top: 16px; transition: 0.2s; }
+        .btn-submit:hover { background: var(--accent); box-shadow: 0 0 12px var(--accent); transform: translateY(-1px); }
+        .btn-values-primary { background: #000; border: none; color: white; padding: 10px 24px; border-radius: 40px; font-weight: 600; text-transform: uppercase; letter-spacing: 1.5px; cursor: pointer; transition: 0.2s; }
+        .btn-values-primary:hover { background: var(--accent); box-shadow: 0 0 12px var(--accent); transform: translateY(-1px); }
+        .cat-btn { background: transparent; border: 1px solid var(--card-border); padding: 8px 24px; border-radius: 40px; font-weight: 600; cursor: pointer; transition: 0.2s; color: var(--text-primary); }
+        .cat-btn.active { background: var(--accent); border-color: var(--accent); color: white; }
+        .cat-btn:hover { background: var(--bg-secondary); transform: translateY(-1px); }
+        .image-placeholder { width: 100%; height: 100%; background: var(--placeholder-bg); display: flex; flex-direction: column; align-items: center; justify-content: center; color: white; gap: 12px; border-radius: 16px; }
+        .toast { position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(100px); background: #1a2a3a; color: white; padding: 10px 20px; border-radius: 40px; transition: 0.3s; z-index: 3100; font-size: 0.85rem; font-weight: 500; }
+        .toast.show { transform: translateX(-50%) translateY(0); }
+        .chatbot-container { position: fixed; bottom: 25px; right: 25px; z-index: 4000; }
+        .chatbot-icon { width: 56px; height: 56px; background: #000; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; transition: 0.2s; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .chatbot-icon:hover { transform: scale(1.05); background: var(--accent); }
+        .chatbot-icon i { font-size: 26px; color: white; }
+        .chatbot-window { position: absolute; bottom: 70px; right: 0; width: 330px; height: 480px; background: var(--bg-primary); border-radius: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; border: 1px solid var(--card-border); }
+        .chatbot-window.active { display: flex; }
+        .chatbot-header { background: #000; padding: 12px; color: white; display: flex; justify-content: space-between; align-items: center; font-weight: 600; border-radius: 24px 24px 0 0; }
+        .chatbot-close { background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+        .chatbot-messages { flex: 1; padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
+        .message { max-width: 85%; padding: 8px 12px; border-radius: 18px; font-size: 0.8rem; font-weight: 500; }
+        .user-message { background: var(--bg-secondary); color: var(--text-primary); align-self: flex-end; border-bottom-right-radius: 4px; }
+        .bot-message { background: var(--accent); color: white; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chatbot-input { display: flex; padding: 12px; border-top: 1px solid var(--card-border); background: var(--bg-primary); }
+        .chatbot-input input { flex: 1; padding: 8px 12px; border: 1px solid var(--card-border); border-radius: 40px; background: var(--bg-primary); color: var(--text-primary); outline: none; font-family: 'Manrope', sans-serif; }
+        .chatbot-input button { background: #000; border: none; color: white; width: 36px; border-radius: 40px; margin-left: 8px; cursor: pointer; transition: 0.2s; }
+        .chatbot-input button:hover { background: var(--accent); }
+        footer { background: #0a0e12; color: #b0c4de; padding: 32px 0; margin-top: 60px; text-align: center; font-size: 0.8rem; font-weight: 500; }
+        @media (max-width: 860px) { .form-grid-2col { grid-template-columns: 1fr; } .chatbot-window { width: 300px; right: 0; } }
+    </style>
+</head>
+<body>
+
+<header class="main-header">
+    <div class="nav-container">
+        <div class="logo-area" style="display: flex; align-items: center; gap: 20px;">
+            <div class="logo-main" id="logoHome"><i class="fab fa-bmw"></i><span>BMW Russia Official</span></div>
+            <button class="home-btn" id="homeButton">На главную</button>
+        </div>
+        <div class="nav-links">
+            <div class="nav-item"><a>Модельный ряд <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu">
+                <a data-filter="all">Все модели</a>
+                <a data-filter="sedan">Седаны</a>
+                <a data-filter="suv">BMW X</a>
+                <a data-filter="coupe">Купе</a>
+                <a data-filter="electric">BMW i</a>
+                <a data-filter="m">M Power</a>
+            </div></div>
+            <div class="nav-item"><a>Покупка <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu">
+                <a data-action="used">Автомобили с пробегом</a>
+                <a data-action="accessories">Аксессуары</a>
+                <a data-action="offers">Спецпредложения</a>
+            </div></div>
+            <div class="nav-item"><a>Владельцам <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu">
+                <a data-action="service">Запись на сервис</a>
+                <a data-action="financial">Financial Services</a>
+                <a data-action="dealers">Дилерская сеть</a>
+            </div></div>
+            <div class="nav-item"><a>Банкам в BMW <i class="fas fa-chevron-down"></i></a><div class="dropdown-menu">
+                <a id="creditBtn">Кредит</a>
+                <a id="leasingBtn">Лизинг</a>
+                <a id="insuranceBtn">Страхование</a>
+            </div></div>
+        </div>
+        <div class="nav-icons">
+            <i class="fas fa-search" id="searchIcon"></i>
+            <div class="theme-toggle" id="themeToggle">🌙</div>
+            <button class="auth-btn" id="authBtn"><i class="fas fa-user-circle"></i> Войти</button>
+        </div>
+    </div>
+</header>
+
+<div class="hero-slider" id="heroSlider">
+    <div class="slide active" style="background-image: url('images/hero_7series.png');"><div class="slide-content"><h2>Оригинальные аксессуары BMW</h2><p>Диски, шилдики, эмблемы</p><button class="btn-bmw">Исследовать</button></div></div>
+    <div class="slide" style="background-image: url('images/hero_ix.png');"><div class="slide-content"><h2>BMW iX</h2><p>Электрическое будущее</p><button class="btn-bmw">Узнать больше</button></div></div>
+    <div class="slider-controls" id="sliderControls"></div>
+</div>
+
+<div class="values-block">
+    <div class="values-row"><div class="value-item">✓ Модельный ряд</div><div class="value-item">✓ Аксессуары</div><div class="value-item">✓ Владельцам</div><div class="value-item">✓ Дилеры</div></div>
+    <div class="values-slogan">ВСЕ МЕНЯЕТСЯ.<br>ЦЕННОСТИ ОСТАЮТСЯ.</div>
+    <button class="btn-values-primary" id="usedFromBlockBtn">Автомобили с пробегом</button>
+</div>
+
+<div class="container">
+    <div class="choose-grid">
+        <div class="choose-card" id="usedCarsBtn"><i class="fas fa-car-side"></i><h3>BMW в наличии</h3><p>Автомобили с пробегом</p></div>
+        <div class="choose-card" id="serviceBtn"><i class="fas fa-wrench"></i><h3>Запись на сервис</h3><p>Записаться</p></div>
+        <div class="choose-card" id="findDealerBtn"><i class="fas fa-map-marker-alt"></i><h3>Дилеры BMW</h3><p>Найти дилера</p></div>
+        <div class="choose-card" id="testDriveBtn"><i class="fas fa-key"></i><h3>Тест-драйв</h3><p>Выбрать модель</p></div>
+    </div>
+
+    <div class="accessories-section">
+        <div class="section-title"><h2>Оригинальные аксессуары BMW</h2></div>
+        <div class="accessory-cats">
+            <button class="cat-btn active" data-cat="wheels">ДИСКИ И КОЛЁСА</button>
+            <button class="cat-btn" data-cat="emblems">ШИЛДИКИ И ЭМБЛЕМЫ</button>
+            <button class="cat-btn" data-cat="interior">АКСЕССУАРЫ В САЛОН</button>
+        </div>
+        <div id="accessoriesGrid" class="accessories-grid"></div>
+    </div>
+
+    <div class="section-title"><h2>Специальные предложения</h2></div>
+    <div id="offersGrid" class="offers-grid"></div>
+
+    <div id="catalogSection">
+        <div class="section-title"><h2>Весь модельный ряд BMW</h2><p>11 новых моделей + 10 автомобилей с пробегом</p></div>
+        <div id="modelsGrid" class="models-grid"></div>
+    </div>
+
+    <div class="section-title"><h2>Записи о сервисе и новинках</h2></div>
+    <div id="serviceNewsGrid" class="news-grid"></div>
+
+    <!-- Блок отзывов -->
+    <div class="reviews-section" id="reviewsSection">
+        <div class="rating-summary">
+            <div class="rating-stars" id="avgStars">★★★★★</div>
+            <div><span class="rating-number" id="avgRating">5.0</span> / 5</div>
+            <div style="margin-left: auto;" class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все отзывы</button>
+                <button class="filter-btn" data-filter="5">Только 5⭐</button>
+                <button class="filter-btn" data-filter="4">Только 4⭐</button>
+            </div>
+        </div>
+        <div id="reviewsGrid" class="reviews-grid"></div>
+        <div class="load-more-btn">
+            <button id="loadMoreReviews" class="btn-outline">Показать ещё отзывы</button>
+        </div>
+    </div>
+
+    <div class="form-section">
+        <h2>Оставить заявку</h2>
+        <div class="form-grid-2col">
+            <input type="text" id="newFormName" placeholder="Имя *">
+            <input type="tel" id="newFormPhone" placeholder="Телефон *">
+            <input type="text" id="newFormCity" placeholder="Город">
+            <select id="newFormDealer"><option>Выберите дилера</option><option>Авилон Белая Дача (Москва)</option><option>BMW Санкт-Петербург</option><option>BMW Казань</option></select>
+        </div>
+        <label><input type="checkbox" id="newFormConsent1"> Даю согласие на обработку данных</label><br>
+        <button class="btn-submit" id="newSubmitFormBtn">Отправить</button>
+    </div>
+</div>
+
+<div id="usedPage" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:var(--bg-primary); z-index:2000; overflow:auto; padding:100px 40px;">
+    <button id="closeUsedBtn" style="position:absolute; top:20px; right:30px; font-size:28px; background:none; border:none; cursor:pointer;">&times;</button>
+    <div class="container">
+        <h1>Автомобили с пробегом</h1>
+        <div class="dealer-advantage">✓ Официальный дилер: гарантия 12 месяцев, полная проверка, прозрачная история</div>
+        <div id="usedCarsGrid" class="used-grid"></div>
+    </div>
+</div>
+
+<!-- Модальное окно бронирования -->
+<div id="bookingModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal-btn close-booking-modal">&times;</button>
+        <h2>Бронирование автомобиля</h2>
+        <div id="bookingCarName" style="margin-bottom: 16px; font-weight: 700; color: var(--accent);"></div>
+        <div class="booking-form">
+            <input type="text" id="bookingName" placeholder="Имя *">
+            <input type="tel" id="bookingPhone" placeholder="Телефон *">
+            <input type="email" id="bookingEmail" placeholder="Email *">
+            <input type="date" id="bookingDate">
+            <textarea id="bookingComment" rows="3" placeholder="Комментарий / пожелания"></textarea>
+            <button class="btn-submit" id="submitBookingBtn">Отправить заявку</button>
+        </div>
+    </div>
+</div>
+
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <button class="close-modal-btn" id="closeDetailModalBtn">&times;</button>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<!-- Остальные модалки (сервис, тест-драйв, financial, кредит, лизинг, страхование, дилеры) -->
+<div id="serviceModal" class="modal"><div class="modal-content"><button class="close-modal" style="float:right; font-size:28px; background:none; border:none;">&times;</button><h3>Запись на сервис</h3><div class="service-cost"><strong>💰 Примеры регламентных расходов:</strong><br>• Замена масла: от 9 900 ₽<br>• ТО-1: от 15 500 ₽<br>• Замена колодок (ось): от 7 500 ₽</div><div class="service-package"><strong>📦 Пакеты обслуживания:</strong><br>Basic, Plus, Premium – экономия до 30%</div><div class="service-form" style="display: flex; flex-direction: column; gap: 16px;"><select id="serviceType"><option>Замена масла</option><option>Замена колодок</option><option>Диагностика</option></select><select id="servicePackageSelect"><option>Без пакета</option><option>Basic</option><option>Plus</option><option>Premium</option></select><input type="text" id="serviceName" placeholder="Имя *"><input type="tel" id="servicePhone" placeholder="Телефон *"><input type="date" id="serviceDate"><input type="time" id="serviceTime"><button class="btn-submit" id="submitServiceBtn">Записаться</button></div></div></div>
+<div id="testdriveModal" class="modal"><div class="modal-content"><button class="close-modal" style="float:right;">&times;</button><h3>Тест-драйв</h3><div class="m-performance-text"><i class="fas fa-flag-checkered"></i> M Performance – трековые возможности, разгон до 100 км/ч от 3.9 с</div><div class="service-form"><select id="testdriveModelSelect"><option>BMW M4 Competition</option><option>BMW M3</option><option>BMW X5 M</option></select><input type="text" id="testdriveName" placeholder="Имя *"><input type="tel" id="testdrivePhone" placeholder="Телефон *"><input type="date" id="testdriveDate"><input type="time" id="testdriveTime"><button class="btn-submit" id="submitTestdriveBtn">Записаться</button></div></div></div>
+<div id="financialModal" class="modal"><div class="modal-content"><button class="close-modal" style="float:right;">&times;</button><h3>Financial Services</h3><div style="display:flex; flex-direction:column; gap:16px;"><button class="btn-submit" id="financialCreditBtn">Кредит</button><button class="btn-submit" id="financialLeasingBtn">Лизинг</button><button class="btn-submit" id="financialInsuranceBtn">Страхование</button></div></div></div>
+<div id="creditModal" class="modal-bank"><div class="modal-content"><button onclick="closeBankModal('creditModal')" style="float:right;">&times;</button><h3>Кредитный калькулятор</h3><div><label>Сумма: <span id="amountVal">2 000 000</span> ₽</label><input type="range" id="loanAmount" min="500000" max="10000000" step="50000" value="2000000"></div><div><label>Срок: <span id="termVal">36</span> мес</label><input type="range" id="loanTerm" min="12" max="60" step="12" value="36"></div><div><label>Ставка: <span id="rateVal">7.5</span> %</label><input type="range" id="loanRate" min="3" max="15" step="0.5" value="7.5"></div><div class="calc-result"><p>Ежемесячный платёж</p><span id="monthlyPayment">0 ₽</span></div><button class="btn-submit" onclick="showToast('Заявка отправлена'); closeBankModal('creditModal')">Оставить</button></div></div>
+<div id="leasingModal" class="modal-bank"><div class="modal-content"><button onclick="closeBankModal('leasingModal')" style="float:right;">&times;</button><h3>Лизинг</h3><ul><li>Аванс от 0%</li><li>Срок до 5 лет</li><li>Индивидуальный график</li><li>Опция выкупа</li></ul><button class="btn-submit" onclick="showToast('Заявка принята'); closeBankModal('leasingModal')">Получить</button></div></div>
+<div id="insuranceModal" class="modal-bank"><div class="modal-content"><button onclick="closeBankModal('insuranceModal')" style="float:right;">&times;</button><h3>Страхование</h3><p>КАСКО, ОСАГО, расширенная гарантия. Расчёт за 1 минуту.</p><button class="btn-submit" onclick="showToast('Консультант свяжется'); closeBankModal('insuranceModal')">Рассчитать</button></div></div>
+<div id="dealersModal" class="modal"><div class="modal-content"><button class="close-modal" style="float:right;">&times;</button><h3>Официальные дилеры BMW</h3><button id="getLocationBtn" class="geo-btn">📍 Определить моё местоположение</button><div id="dealersList" class="dealer-list"></div></div></div>
+<div id="offerDetailModal" class="modal"><div class="modal-content"><button id="closeOfferDetailBtn" style="float:right;">&times;</button><div id="offerDetailContent"></div></div></div>
+
+<div id="toastMsg" class="toast"></div>
+<div class="chatbot-container"><div class="chatbot-icon" id="chatbotIcon"><i class="fas fa-comment-dots"></i></div><div class="chatbot-window" id="chatbotWindow"><div class="chatbot-header"><h4>BMW Консультант</h4><button class="chatbot-close" id="chatbotClose">&times;</button></div><div class="chatbot-messages" id="chatbotMessages"><div class="message bot-message">Здравствуйте! Чем могу помочь? (например: "подобрать авто", "рассчитать кредит", "сервис", "тест-драйв")</div></div><div class="chatbot-input"><input type="text" id="chatbotInput" placeholder="Напишите вопрос..."><button id="chatbotSend"><i class="fas fa-paper-plane"></i></button></div></div></div>
+<footer><div class="container"><p>© 2026 BMW Russia Official. Все права защищены.</p></div></footer>
+
+<script>
+    // ========== ТЁМНАЯ ТЕМА ==========
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        themeToggle.textContent = document.body.classList.contains('dark') ? '☀️' : '🌙';
+    });
+
+    // ========== УНИВЕРСАЛЬНАЯ ЗАГРУЗКА ИЗОБРАЖЕНИЙ ==========
+    function setImageWithAutoExt(element, basePath, fileName) {
+        if (element.tagName === 'IMG') {
+            const extensions = ['.png', '.jpg', '.jpeg'];
+            let attempt = 0;
+            const testImg = new Image();
+            testImg.onload = () => { element.src = testImg.src; };
+            testImg.onerror = () => {
+                attempt++;
+                if (attempt < extensions.length) testImg.src = basePath + fileName + extensions[attempt];
+                else element.src = basePath + fileName + '.png';
+            };
+            testImg.src = basePath + fileName + extensions[0];
+        } else {
+            const extensions = ['.png', '.jpg', '.jpeg'];
+            let attempt = 0;
+            const img = new Image();
+            img.onload = () => {
+                element.style.backgroundImage = `url(${img.src})`;
+                element.style.backgroundSize = 'cover';
+                element.style.backgroundPosition = 'center';
+                element.innerHTML = '';
+            };
+            img.onerror = () => {
+                attempt++;
+                if (attempt < extensions.length) img.src = basePath + fileName + extensions[attempt];
+                else {
+                    element.innerHTML = '';
+                    const placeholder = document.createElement('div');
+                    placeholder.className = 'image-placeholder';
+                    placeholder.innerHTML = `<i class="fab fa-bmw"></i><strong>${fileName}</strong>`;
+                    element.appendChild(placeholder);
+                }
+            };
+            img.src = basePath + fileName + extensions[0];
+        }
+    }
+
+    // ========== ИМЕНА ФАЙЛОВ ==========
+    const fileNames = {
+        m1: "bmw_1series", m2: "bmw_2series", m3: "bmw_3series", m4: "bmw_4series",
+        m5: "bmw_5series", m7: "bmw_7series", x3: "bmw_x3", x5: "bmw_x5", x7: "bmw_x7",
+        ix: "bmw_ix", i4: "bmw_i4",
+        ux5: "bmw_x5_used", u5: "bmw_5series_used", ux3: "bmw_x3_used", ux6: "bmw_x6_used",
+        u3: "bmw_3series_used", ux4: "bmw_x4_used", u7: "bmw_7series_used", ux1: "bmw_x1_used",
+        um4: "bmw_m4_used", u8: "bmw_8series_used",
+        w1: "wheel_m_perf", w2: "wheel_individual", w3: "wheel_winter",
+        e1: "emblem_m", e2: "emblem_black", e3: "emblem_i",
+        i1: "interior_mats", i2: "interior_wheel", i3: "interior_sills",
+        o1: "offer_oil", o2: "offer_used", o3: "offer_brakes",
+        hero1: "hero_7series", hero2: "hero_ix"
+    };
+
+    // Данные автомобилей (21 модель)
+    const modelsData = [
+        { id:1, name:"BMW 1 Series", price:"2 990 000 ₽", engine:"2.0 л / 265 л.с.", accel:"6.1 с", type:"sedan", condition:"new", img: fileNames.m1, year:"2024", color:"Черный", mileage:"0 км", power:"265 л.с.", drive:"Передний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Базовая", rare:false },
+        { id:2, name:"BMW 2 Series Coupe", price:"3 450 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.5 с", type:"coupe", condition:"new", img: fileNames.m2, year:"2024", color:"Синий", mileage:"0 км", power:"184 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Спорт", rare:false },
+        { id:3, name:"BMW 3 Series", price:"3 890 000 ₽", engine:"2.0 л / 258 л.с.", accel:"5.8 с", type:"sedan", condition:"new", img: fileNames.m3, year:"2024", color:"Белый", mileage:"0 км", power:"258 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"M Sport", rare:false },
+        { id:4, name:"BMW 4 Series", price:"4 200 000 ₽", engine:"2.0 л / 258 л.с.", accel:"5.9 с", type:"coupe", condition:"new", img: fileNames.m4, year:"2024", color:"Серый", mileage:"0 км", power:"258 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Люкс", rare:false },
+        { id:5, name:"BMW 5 Series", price:"4 750 000 ₽", engine:"2.0 л / 245 л.с.", accel:"6.3 с", type:"sedan", condition:"new", img: fileNames.m5, year:"2024", color:"Черный", mileage:"0 км", power:"245 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Executive", rare:false },
+        { id:6, name:"BMW 7 Series", price:"8 990 000 ₽", engine:"3.0 л / 380 л.с.", accel:"5.4 с", type:"sedan", condition:"new", img: fileNames.m7, year:"2024", color:"Черный", mileage:"0 км", power:"380 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Fully loaded", rare:true },
+        { id:7, name:"BMW X3", price:"4 380 000 ₽", engine:"2.0 л / 245 л.с.", accel:"6.6 с", type:"suv", condition:"new", img: fileNames.x3, year:"2024", color:"Синий", mileage:"0 км", power:"245 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"xLine", rare:false },
+        { id:8, name:"BMW X5", price:"7 450 000 ₽", engine:"3.0 л / 381 л.с.", accel:"5.4 с", type:"suv", condition:"new", img: fileNames.x5, year:"2024", color:"Белый", mileage:"0 км", power:"381 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"M Sport", rare:false },
+        { id:9, name:"BMW X7", price:"9 490 000 ₽", engine:"3.0 л / 381 л.с.", accel:"5.8 с", type:"suv", condition:"new", img: fileNames.x7, year:"2024", color:"Черный", mileage:"0 км", power:"381 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Luxury", rare:true },
+        { id:10, name:"BMW iX", price:"7 290 000 ₽", engine:"электромотор / 326 л.с.", accel:"6.1 с", type:"electric", condition:"new", img: fileNames.ix, year:"2024", color:"Серебро", mileage:"0 км", power:"326 л.с.", drive:"Полный", transmission:"редуктор", fuel:"Электро", owners:"1", pts:"Оригинал", equip:"Technology", rare:false },
+        { id:11, name:"BMW i4", price:"5 390 000 ₽", engine:"электромотор / 340 л.с.", accel:"5.7 с", type:"electric", condition:"new", img: fileNames.i4, year:"2024", color:"Белый", mileage:"0 км", power:"340 л.с.", drive:"Задний", transmission:"редуктор", fuel:"Электро", owners:"1", pts:"Оригинал", equip:"M Sport", rare:false },
+        { id:12, name:"BMW X5 2019", price:"4 535 000 ₽", engine:"3.0 л / 265 л.с.", accel:"6.5 с", type:"suv", condition:"used", img: fileNames.ux5, year:"2019", color:"Черный", mileage:"94 617 км", power:"265 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"2", pts:"Оригинал", equip:"xDrive", rare:false },
+        { id:13, name:"BMW 5 Series 2020", price:"3 690 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.2 с", type:"sedan", condition:"used", img: fileNames.u5, year:"2020", color:"Синий", mileage:"62 000 км", power:"184 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Business", rare:false },
+        { id:14, name:"BMW X3 2021", price:"3 890 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.1 с", type:"suv", condition:"used", img: fileNames.ux3, year:"2021", color:"Белый", mileage:"38 000 км", power:"184 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"xLine", rare:false },
+        { id:15, name:"BMW X6 2020", price:"5 990 000 ₽", engine:"3.0 л / 381 л.с.", accel:"5.2 с", type:"suv", condition:"used", img: fileNames.ux6, year:"2020", color:"Красный", mileage:"45 000 км", power:"381 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"M Sport", rare:true },
+        { id:16, name:"BMW 3 Series 2022", price:"3 290 000 ₽", engine:"2.0 л / 184 л.с.", accel:"7.0 с", type:"sedan", condition:"used", img: fileNames.u3, year:"2022", color:"Серый", mileage:"28 000 км", power:"184 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Standard", rare:false },
+        { id:17, name:"BMW X4 2021", price:"4 190 000 ₽", engine:"2.0 л / 249 л.с.", accel:"6.4 с", type:"suv", condition:"used", img: fileNames.ux4, year:"2021", color:"Черный", mileage:"34 000 км", power:"249 л.с.", drive:"Полный", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"M Sport", rare:false },
+        { id:18, name:"BMW 7 Series 2019", price:"5 890 000 ₽", engine:"3.0 л / 326 л.с.", accel:"5.6 с", type:"sedan", condition:"used", img: fileNames.u7, year:"2019", color:"Белый", mileage:"72 000 км", power:"326 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"2", pts:"Оригинал", equip:"Luxury", rare:true },
+        { id:19, name:"BMW X1 2022", price:"2 990 000 ₽", engine:"1.5 л / 136 л.с.", accel:"8.9 с", type:"suv", condition:"used", img: fileNames.ux1, year:"2022", color:"Серый", mileage:"19 000 км", power:"136 л.с.", drive:"Передний", transmission:"DCT", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Base", rare:false },
+        { id:20, name:"BMW M4 Competition", price:"6 990 000 ₽", engine:"3.0 л / 510 л.с.", accel:"3.9 с", type:"m", condition:"used", img: fileNames.um4, year:"2021", color:"Жёлтый", mileage:"26 000 км", power:"510 л.с.", drive:"Задний", transmission:"M Steptronic", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Competition", rare:true },
+        { id:21, name:"BMW 8 Series", price:"7 490 000 ₽", engine:"3.0 л / 333 л.с.", accel:"5.0 с", type:"coupe", condition:"used", img: fileNames.u8, year:"2021", color:"Черный", mileage:"31 000 км", power:"333 л.с.", drive:"Задний", transmission:"АКПП", fuel:"Бензин", owners:"1", pts:"Оригинал", equip:"Gran Coupe", rare:true }
+    ];
+
+    const accessoriesData = {
+        wheels: [{ name:"M Performance 20\"", price:"89 900 ₽", img: fileNames.w1, desc:"Кованые диски" },{ name:"Individual V-Spoke 21\"", price:"124 500 ₽", img: fileNames.w2, desc:"Эксклюзивная полировка" },{ name:"Зимние колёса 18\"", price:"76 300 ₽", img: fileNames.w3, desc:"RunFlat" }],
+        emblems: [{ name:"Шилдик M Performance", price:"3 900 ₽", img: fileNames.e1, desc:"Оригинальный значок" },{ name:"Набор эмблем (чёрный)", price:"5 200 ₽", img: fileNames.e2, desc:"Black Edition" },{ name:"Шилдик BMW i", price:"2 200 ₽", img: fileNames.e3, desc:"Для электромобилей" }],
+        interior: [{ name:"Коврики салона M", price:"12 900 ₽", img: fileNames.i1, desc:"Ворс 850 г/м²" },{ name:"Спортивный руль M", price:"38 500 ₽", img: fileNames.i2, desc:"С подогревом" },{ name:"Пороги с подсветкой", price:"15 800 ₽", img: fileNames.i3, desc:"LED-накладки" }]
+    };
+
+    const offers = [
+        { title:"Замена масла", desc:"у официального дилера", img: fileNames.o1, detail: { title:"Замена масла и масляного фильтра", price:"от 9 900 ₽", conditions:"Оригинальное масло BMW TwinPower Turbo (5W-30, 0W-20). Включает замену масляного фильтра, сливную пробку, компьютерную диагностику.", period:"до 31.12.2026", oils:["BMW TwinPower Turbo 5W-30","BMW TwinPower Turbo 0W-20","Castrol EDGE Professional 5W-30"] } },
+        { title:"BMW с пробегом", desc:"у официального дилера", img: fileNames.o2, detail: { title:"Premium Selection – автомобили с пробегом", price:"от 2 500 000 ₽", conditions:"150-шаговая проверка, расширенная гарантия 12 месяцев, кредит от 0,01%, полная история обслуживания.", period:"постоянно", oils:[] } },
+        { title:"Спецусловия на замену колодок", desc:"Всё включено", img: fileNames.o3, detail: { title:"Замена тормозных колодок", price:"3 900 ₽ за ось", conditions:"Оригинальные колодки BMW + работа. Бесплатная диагностика тормозной системы и долив тормозной жидкости.", period:"до 30.09.2026", oils:[] } }
+    ];
+
+    const allReviews = [
+        { author: "Алексей В.", text: "Купил BMW X5 в официальном дилерском центре. Полное сопровождение, гарантия, быстрый сервис. Машина – мечта!", rating: 5 },
+        { author: "Екатерина С.", text: "Очень понравился тест-драйв M4 Competition. Адреналин зашкаливает! Спасибо инструктору.", rating: 5 },
+        { author: "Дмитрий К.", text: "Сервис на высоте: заменили масло и колодки по пакету Premium, сэкономил 25%. Рекомендую!", rating: 5 },
+        { author: "Ольга П.", text: "Выбрала BMW i4 – редкая комплектация с лазерными фарами. Дилер помог с кредитом.", rating: 5 },
+        { author: "Игорь М.", text: "Профессиональный подход, быстрое оформление. BMW 3 Series – восторг!", rating: 5 },
+        { author: "Анна К.", text: "Отличный сервис, всегда предупреждают о плановом ТО. Автомобиль надёжный.", rating: 4 },
+        { author: "Сергей В.", text: "Единственный минус – долгая диагностика, но в остальном всё хорошо.", rating: 4 },
+        { author: "Михаил Д.", text: "BMW X7 – мощь и комфорт. Дилер предложил выгодный кредит.", rating: 5 },
+        { author: "Татьяна Р.", text: "Очень довольна покупкой BMW iX. Электрический привод – тишина и динамика.", rating: 5 },
+        { author: "Павел С.", text: "Записался на сервис через сайт, быстро подтвердили. Мастер всё объяснил.", rating: 5 },
+        { author: "Виктория Л.", text: "Отличный тест-драйв, инструктор профессионал. Рекомендую M4!", rating: 5 },
+        { author: "Владимир Т.", text: "Всё понравилось, но цены на обслуживание высоковаты.", rating: 4 }
+    ];
+    let currentReviewsFilter = "all";
+    let reviewsToShow = 6;
+    const reviewsGrid = document.getElementById('reviewsGrid');
+    function renderReviews() {
+        let filtered = allReviews;
+        if (currentReviewsFilter === "5") filtered = allReviews.filter(r => r.rating === 5);
+        else if (currentReviewsFilter === "4") filtered = allReviews.filter(r => r.rating === 4);
+        const displayed = filtered.slice(0, reviewsToShow);
+        reviewsGrid.innerHTML = displayed.map(r => `
+            <div class="review-card">
+                <div class="review-text">“${r.text}”</div>
+                <div class="review-author">${r.author}</div>
+                <div class="review-stars">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</div>
+            </div>
+        `).join('');
+        const totalRating = allReviews.reduce((sum, r) => sum + r.rating, 0);
+        const avg = (totalRating / allReviews.length).toFixed(1);
+        document.getElementById('avgRating').innerText = avg;
+        const avgInt = Math.round(avg);
+        document.getElementById('avgStars').innerHTML = '★'.repeat(avgInt) + '☆'.repeat(5-avgInt);
+        const loadMoreBtn = document.getElementById('loadMoreReviews');
+        if (filtered.length > reviewsToShow) loadMoreBtn.style.display = 'inline-block';
+        else loadMoreBtn.style.display = 'none';
+    }
+    function loadMoreReviews() { reviewsToShow += 6; renderReviews(); }
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentReviewsFilter = btn.getAttribute('data-filter');
+            reviewsToShow = 6;
+            renderReviews();
+        });
+    });
+    document.getElementById('loadMoreReviews').addEventListener('click', loadMoreReviews);
+
+    const serviceNews = [
+        { title: "Что входит в пакет Service Inclusive Premium?", date: "20.03.2026", excerpt: "Все ТО, тормозные колодки/диски, ремонт подвески и электроники." },
+        { title: "Новинка: BMW XM – 653 л.с., гибрид, редкая комплектация", date: "18.03.2026", excerpt: "Уже доступен для заказа у официальных дилеров." },
+        { title: "Как экономить на сервисе: выбирайте пакеты заранее", date: "12.03.2026", excerpt: "Экономия до 30% при покупке пакета на 3 года." }
+    ];
+    function renderServiceNews() {
+        const c = document.getElementById('serviceNewsGrid');
+        c.innerHTML = serviceNews.map(sn => `<div class="news-card" onclick="showToast('Подробнее: ${sn.title}')"><h3>${sn.title}</h3><p>${sn.excerpt}</p><div class="news-date">${sn.date}</div></div>`).join('');
+    }
+
+    const dealers = [
+        { name: "Авилон Белая Дача", address: "Москва, Коммерческий пр., 10", phone: "+7 (495) 123-45-67", lat: 55.660, lng: 37.858 },
+        { name: "Авилон Волгоградский пр.", address: "Москва, Волгоградский пр., 41", phone: "+7 (495) 234-56-78", lat: 55.709, lng: 37.689 },
+        { name: "Авто-Авангард", address: "Москва, Новорижское ш., 8 км", phone: "+7 (495) 345-67-89", lat: 55.800, lng: 37.233 },
+        { name: "АВТОДОМ Зорге", address: "Москва, ул. Зорге, 17", phone: "+7 (495) 456-78-90", lat: 55.765, lng: 37.522 },
+        { name: "BMW Санкт-Петербург", address: "СПб, Выборгское ш., 15", phone: "+7 (812) 123-45-67", lat: 60.017, lng: 30.329 },
+        { name: "BMW Казань", address: "Казань, ул. Академика Парина, 8", phone: "+7 (843) 234-56-78", lat: 55.796, lng: 49.107 },
+        { name: "BMW Екатеринбург", address: "Екатеринбург, ул. Малышева, 120", phone: "+7 (343) 345-67-89", lat: 56.838, lng: 60.603 }
+    ];
+
+    let currentCarId = null;
+    let currentBookingCar = null;
+    function showToast(msg, isErr = false) {
+        const t = document.getElementById('toastMsg');
+        t.textContent = msg;
+        t.style.background = isErr ? '#b53b2e' : '#1a2a3a';
+        t.classList.add('show');
+        setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Чат-бот: открытие/закрытие
+    const chatbotIcon = document.getElementById('chatbotIcon');
+    const chatbotWindow = document.getElementById('chatbotWindow');
+    const chatbotClose = document.getElementById('chatbotClose');
+    chatbotIcon.onclick = () => chatbotWindow.classList.toggle('active');
+    chatbotClose.onclick = () => chatbotWindow.classList.remove('active');
+
+    function openChatBot() {
+        chatbotWindow.classList.add('active');
+        const msgs = document.getElementById('chatbotMessages');
+        if (msgs.children.length <= 1) {
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.className = 'message bot-message';
+            welcomeDiv.textContent = 'Здравствуйте! Чем могу помочь? (например: "подобрать авто", "рассчитать кредит", "сервис", "тест-драйв")';
+            msgs.appendChild(welcomeDiv);
+        }
+    }
+
+    // Логика чат-бота (исправленная: корректный парсинг бюджета)
+    function initChatBot() {
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        let waitingForBudget = false;
+        let waitingForBodyType = false;
+        let tempBudget = null;
+        let tempBodyType = null;
+
+        function addMessage(text, isUser) {
+            const msgDiv = document.createElement('div');
+            msgDiv.className = `message ${isUser ? 'user-message' : 'bot-message'}`;
+            msgDiv.textContent = text;
+            chatbotMessages.appendChild(msgDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        function parseBudget(input) {
+            let cleaned = input.replace(/\s/g, '').toLowerCase();
+            let match = cleaned.match(/(\d+(?:\.\d+)?)\s*(млн|тыс|руб)?/);
+            if (match) {
+                let num = parseFloat(match[1]);
+                if (match[2] === 'млн') num *= 1000000;
+                else if (match[2] === 'тыс') num *= 1000;
+                return num;
+            }
+            let matchSimple = input.match(/\d+/);
+            if (matchSimple) return parseFloat(matchSimple[0]);
+            return null;
+        }
+
+        function findCars() {
+            let filtered = modelsData;
+            if (tempBudget) {
+                filtered = filtered.filter(car => parseInt(car.price.replace(/\D/g, '')) <= tempBudget);
+            }
+            if (tempBodyType && tempBodyType !== 'любой' && tempBodyType !== 'any') {
+                let type = '';
+                if (tempBodyType.includes('седан')) type = 'sedan';
+                else if (tempBodyType.includes('кроссовер') || tempBodyType.includes('suv') || tempBodyType.includes('x')) type = 'suv';
+                else if (tempBodyType.includes('купе')) type = 'coupe';
+                else if (tempBodyType.includes('электро') || tempBodyType.includes('i')) type = 'electric';
+                if (type) filtered = filtered.filter(car => car.type === type);
+            }
+            if (filtered.length === 0) {
+                addMessage(`К сожалению, по вашим критериям (бюджет до ${tempBudget ? tempBudget.toLocaleString() + ' ₽' : 'не ограничен'}, кузов: ${tempBodyType || 'любой'}) ничего не найдено. Попробуйте изменить параметры. Напишите "подобрать авто" заново.`, false);
+            } else {
+                let carList = filtered.slice(0, 5).map(car => `${car.name} (${car.price})`).join(', ');
+                addMessage(`✔ Найдено ${filtered.length} автомобилей. Вот несколько подходящих: ${carList}. Полный список в каталоге. Если нужна консультация – напишите “консультация”.`, false);
+            }
+            waitingForBudget = false;
+            waitingForBodyType = false;
+            tempBudget = null;
+            tempBodyType = null;
+        }
+
+        function handleUserMessage(msg) {
+            const lower = msg.toLowerCase().trim();
+            if (waitingForBudget) {
+                let budget = parseBudget(msg);
+                if (budget !== null && budget > 0) {
+                    tempBudget = budget;
+                    addMessage(`Бюджет до ${budget.toLocaleString()} ₽. Какой тип кузова предпочитаете? (седан, кроссовер/SUV, купе, электромобиль или "любой")`, false);
+                    waitingForBudget = false;
+                    waitingForBodyType = true;
+                    return;
+                }
+                addMessage("Пожалуйста, укажите бюджет в рублях (например: 5 000 000, 5 млн, 3 500 000).", false);
+                return;
+            }
+            if (waitingForBodyType) {
+                if (lower.includes('любой') || lower === 'any') {
+                    tempBodyType = 'любой';
+                    addMessage(`Отлично. Подбираем автомобили без ограничения по кузову...`, false);
+                    findCars();
+                } else if (lower.includes('седан') || lower.includes('кроссовер') || lower.includes('suv') || lower.includes('купе') || lower.includes('электро')) {
+                    tempBodyType = lower;
+                    addMessage(`Тип кузова: ${tempBodyType}. Подбираем автомобили...`, false);
+                    findCars();
+                } else {
+                    addMessage("Укажите тип кузова: седан, кроссовер/SUV, купе, электромобиль или 'любой'.", false);
+                }
+                return;
+            }
+            // Обработка кредита
+            if (lower.includes('кредит') || lower.includes('рассчитать кредит')) {
+                addMessage("Рассчитаем кредит. На какую сумму вы планируете? (например: 2 000 000)", false);
+                waitingForBudget = true; // переиспользуем флаг для кредита
+                return;
+            }
+            if (waitingForBudget && !waitingForBodyType) { // режим кредита
+                let amount = parseBudget(msg);
+                if (amount !== null && amount > 0) {
+                    tempBudget = amount;
+                    addMessage(`Сумма кредита ${amount.toLocaleString()} ₽. На какой срок (в годах)? Например: 3`, false);
+                    waitingForBudget = false;
+                    // используем waitingForBodyType как флаг для срока
+                    waitingForBodyType = true;
+                    return;
+                }
+                addMessage("Пожалуйста, укажите сумму в рублях (например: 1 500 000).", false);
+                return;
+            }
+            if (waitingForBodyType && tempBudget && !waitingForBudget) { // ждём срок
+                let years = parseInt(msg);
+                if (!isNaN(years) && years >= 1 && years <= 7) {
+                    const months = years * 12;
+                    const rate = 7.5;
+                    const monthlyRate = rate / 100 / 12;
+                    const amount = tempBudget;
+                    const payment = amount * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1);
+                    const totalPayment = payment * months;
+                    const overpayment = totalPayment - amount;
+                    addMessage(`📌 Расчёт кредита на сумму ${amount.toLocaleString()} ₽ на ${years} года (${months} мес.):\n• Ставка: ${rate}% годовых\n• Ежемесячный платёж: ${Math.round(payment).toLocaleString()} ₽\n• Общая переплата: ${Math.round(overpayment).toLocaleString()} ₽\n• Страхование КАСКО (примерно): ~30 000 ₽ в год\n• Полный платёж со страховкой: ${Math.round(payment + 2500).toLocaleString()} ₽/мес.\nОставьте заявку в разделе "Банкам в BMW" для точного расчёта.`, false);
+                    waitingForBodyType = false;
+                    tempBudget = null;
+                    return;
+                }
+                addMessage("Пожалуйста, укажите срок в годах (от 1 до 7).", false);
+                return;
+            }
+            // Другие команды
+            if (lower.includes('подобрать авто')) {
+                addMessage("Отлично! Подберём автомобиль под ваши предпочтения. Какой у вас бюджет в рублях? (например: 5 000 000)", false);
+                waitingForBudget = true;
+                waitingForBodyType = false;
+                tempBudget = null;
+                tempBodyType = null;
+            } else if (lower.includes('сервис')) {
+                addMessage("Запись на сервис доступна в разделе 'Владельцам' → 'Запись на сервис' или через карточку 'Запись на сервис' на главной странице.", false);
+            } else if (lower.includes('тест-драйв')) {
+                addMessage("Записаться на тест-драйв можно через кнопку 'Тест-драйв' на главной. Для M-моделей предоставляется инструктор и трек.", false);
+            } else if (lower.includes('дилер')) {
+                addMessage("Список официальных дилеров с адресами и геолокацией – в разделе 'Владельцам' → 'Дилерская сеть'.", false);
+            } else if (lower.includes('консультация')) {
+                addMessage("Специалист свяжется с вами в ближайшее время. Оставьте, пожалуйста, свой номер телефона в чате, и мы перезвоним.", false);
+            } else {
+                addMessage("Я могу помочь подобрать автомобиль, рассчитать кредит, записать на сервис или тест-драйв. Напишите, например: 'подобрать авто', 'рассчитать кредит', 'сервис', 'тест-драйв'.", false);
+            }
+        }
+
+        function sendMessage() {
+            const text = chatbotInput.value.trim();
+            if (!text) return;
+            addMessage(text, true);
+            chatbotInput.value = '';
+            setTimeout(() => handleUserMessage(text), 300);
+        }
+        chatbotSend.onclick = sendMessage;
+        chatbotInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') sendMessage(); });
+    }
+
+    function openBookingModal(carName) {
+        currentBookingCar = carName;
+        document.getElementById('bookingCarName').innerText = `Автомобиль: ${carName}`;
+        document.getElementById('bookingName').value = '';
+        document.getElementById('bookingPhone').value = '';
+        document.getElementById('bookingEmail').value = '';
+        document.getElementById('bookingDate').value = '';
+        document.getElementById('bookingComment').value = '';
+        document.getElementById('bookingModal').classList.add('active');
+        document.body.classList.add('modal-open');
+        document.documentElement.classList.add('modal-open');
+    }
+    document.getElementById('submitBookingBtn').onclick = () => {
+        const name = document.getElementById('bookingName').value.trim();
+        const phone = document.getElementById('bookingPhone').value.trim();
+        const email = document.getElementById('bookingEmail').value.trim();
+        if (!name || !phone || !email) {
+            showToast('❌ Заполните имя, телефон и email', true);
+            return;
+        }
+        showToast('✅ Заявка на бронирование отправлена! Менеджер свяжется с вами.');
+        document.getElementById('bookingModal').classList.remove('active');
+        document.body.classList.remove('modal-open');
+        document.documentElement.classList.remove('modal-open');
+    };
+    document.querySelectorAll('.close-booking-modal').forEach(btn => btn.onclick = () => {
+        document.getElementById('bookingModal').classList.remove('active');
+        document.body.classList.remove('modal-open');
+        document.documentElement.classList.remove('modal-open');
+    });
+
+    // Рендер функций
+    function renderAccessories(cat) {
+        const grid = document.getElementById('accessoriesGrid');
+        const items = accessoriesData[cat];
+        grid.innerHTML = '';
+        items.forEach(item => {
+            const card = document.createElement('div'); card.className = 'accessory-card'; card.onclick = () => showToast(item.desc);
+            const imgDiv = document.createElement('div'); imgDiv.className = 'accessory-img'; setImageWithAutoExt(imgDiv, 'images/', item.img);
+            const info = document.createElement('div'); info.className = 'info'; info.innerHTML = `<h3>${item.name}</h3><div class="price">${item.price}</div>`;
+            card.appendChild(imgDiv); card.appendChild(info); grid.appendChild(card);
+        });
+    }
+    function renderModels(filterType = 'all') {
+        const grid = document.getElementById('modelsGrid');
+        let filtered = modelsData.filter(m => filterType === 'all' ? true : m.type === filterType);
+        grid.innerHTML = '';
+        filtered.forEach(car => {
+            const card = document.createElement('div'); card.className = 'model-card';
+            card.onclick = () => { showCarDetail(car.id); document.getElementById('detailModal').classList.add('active'); document.body.classList.add('modal-open'); document.documentElement.classList.add('modal-open'); };
+            const imgDiv = document.createElement('div'); imgDiv.className = 'model-img'; setImageWithAutoExt(imgDiv, 'images/', car.img);
+            const info = document.createElement('div'); info.className = 'info';
+            const badge = car.condition === 'used' ? '<span class="badge-used">с пробегом</span>' : '<span class="badge-new">новый</span>';
+            const rareBadge = car.rare ? '<span class="badge-rare">⭐ Редкая комплектация</span>' : '';
+            info.innerHTML = `<h3>${car.name} ${badge} ${rareBadge}</h3><div class="price">${car.price}</div><div class="car-specs-mini"><span><i class="fas fa-tachometer-alt"></i> ${car.engine}</span><span><i class="fas fa-horse-head"></i> ${car.power}</span><span><i class="fas fa-stopwatch"></i> ${car.accel}</span><span><i class="fas fa-car"></i> ${car.drive}</span></div><div style="font-size:0.8rem; color:var(--accent); margin-top: 4px;">🔥 В спросе</div>`;
+            card.appendChild(imgDiv); card.appendChild(info);
+            grid.appendChild(card);
+        });
+    }
+    function renderUsedCars() {
+        const used = modelsData.filter(m => m.condition === 'used');
+        const grid = document.getElementById('usedCarsGrid');
+        grid.innerHTML = '';
+        used.forEach(car => {
+            const card = document.createElement('div'); card.className = 'used-card';
+            card.onclick = () => { showCarDetail(car.id); document.getElementById('detailModal').classList.add('active'); document.body.classList.add('modal-open'); document.documentElement.classList.add('modal-open'); };
+            const imgDiv = document.createElement('div'); imgDiv.className = 'used-img'; setImageWithAutoExt(imgDiv, 'images/', car.img);
+            const info = document.createElement('div'); info.className = 'info';
+            const rareBadge = car.rare ? '<span class="badge-rare">⭐ Редкая комплектация</span>' : '';
+            info.innerHTML = `<h3>${car.name} ${rareBadge}</h3><div class="price">${car.price}</div><div class="car-specs-mini"><span><i class="fas fa-tachometer-alt"></i> ${car.engine}</span><span><i class="fas fa-horse-head"></i> ${car.power}</span><span><i class="fas fa-stopwatch"></i> ${car.accel}</span><span><i class="fas fa-car"></i> ${car.drive}</span></div><div class="dealer-advantage" style="font-size:0.7rem;">✓ Гарантия 12 месяцев</div>`;
+            card.appendChild(imgDiv); card.appendChild(info);
+            grid.appendChild(card);
+        });
+    }
+    function renderOffers() {
+        const grid = document.getElementById('offersGrid');
+        grid.innerHTML = '';
+        offers.forEach((offer, idx) => {
+            const card = document.createElement('div'); card.className = 'offer-card';
+            const imgDiv = document.createElement('div'); imgDiv.className = 'offer-img'; setImageWithAutoExt(imgDiv, 'images/', offer.img);
+            const info = document.createElement('div'); info.className = 'info';
+            info.innerHTML = `<h3>${offer.title}</h3><p>${offer.desc}</p><span class="offer-link" data-offer-index="${idx}">Подробнее →</span>`;
+            card.appendChild(imgDiv); card.appendChild(info);
+            card.onclick = (e) => { if (e.target.classList.contains('offer-link')) { e.stopPropagation(); showOfferDetail(idx); } };
+            grid.appendChild(card);
+        });
+    }
+    function showOfferDetail(index) {
+        const offer = offers[index];
+        if (!offer || !offer.detail) return;
+        const modal = document.getElementById('offerDetailModal');
+        const content = document.getElementById('offerDetailContent');
+        const imgContainer = document.createElement('div');
+        imgContainer.className = 'offer-detail-img';
+        imgContainer.style.height = '200px';
+        imgContainer.style.borderRadius = '20px';
+        imgContainer.style.background = '#1a344d';
+        imgContainer.style.display = 'flex';
+        imgContainer.style.alignItems = 'center';
+        imgContainer.style.justifyContent = 'center';
+        const imgDiv = document.createElement('div');
+        imgDiv.style.width = '100%';
+        imgDiv.style.height = '100%';
+        imgDiv.style.borderRadius = '20px';
+        setImageWithAutoExt(imgDiv, 'images/', offer.img);
+        imgContainer.appendChild(imgDiv);
+        let oilsHtml = '';
+        if (offer.detail.oils && offer.detail.oils.length > 0) {
+            oilsHtml = `<div style="margin: 16px 0;"><strong>✔ Рекомендуемые масла:</strong><ul style="margin-top: 8px; margin-left: 20px;">${offer.detail.oils.map(oil => `<li>${oil}</li>`).join('')}</ul></div>`;
+        }
+        content.innerHTML = `
+            <div id="offerDetailImgPlaceholder"></div>
+            <h3 style="font-size: 1.8rem; margin: 20px 0 10px;">${offer.detail.title}</h3>
+            <div class="price" style="font-size: 2rem; font-weight: 800; color: var(--accent); margin-bottom: 20px;">${offer.detail.price}</div>
+            <p><strong>📋 Условия акции:</strong> ${offer.detail.conditions}</p>
+            ${oilsHtml}
+            <p><strong>⏳ Срок действия:</strong> ${offer.detail.period}</p>
+            <button class="btn-submit" style="margin-top: 24px;" onclick="showToast('Заявка на участие в акции принята. Менеджер свяжется с вами.'); document.getElementById('offerDetailModal').classList.remove('active');">Участвовать</button>
+        `;
+        const placeholder = document.getElementById('offerDetailImgPlaceholder');
+        if (placeholder) placeholder.appendChild(imgContainer);
+        modal.classList.add('active');
+    }
+
+    function showCarDetail(carId) {
+        const car = modelsData.find(m => m.id === carId);
+        if (!car) return;
+        currentCarId = carId;
+        const rareBadge = car.rare ? '<span class="badge-rare">⭐ Редкая комплектация</span>' : '';
+        const dealerAdvantage = '<div class="dealer-advantage" style="margin-top:8px;">✓ Официальный дилер: гарантия 12 мес, полная проверка, прозрачная история, помощь в кредите</div>';
+        const modalBody = document.getElementById('modalBody');
+        modalBody.innerHTML = `
+            <div class="car-detail-grid">
+                <div class="car-image-view"><img class="car-detail-img" id="carDetailImg" alt="${car.name}" style="width:100%; height:auto; object-fit:contain;"></div>
+                <div class="car-info-panel">
+                    <div><div class="car-title">${car.name} ${rareBadge}</div><div class="car-price">${car.price}</div>${dealerAdvantage}</div>
+                    <div class="specs-grid">
+                        <div class="spec-item"><span class="spec-label">Год выпуска</span><span class="spec-value">${car.year}</span></div>
+                        <div class="spec-item"><span class="spec-label">Пробег</span><span class="spec-value">${car.mileage}</span></div>
+                        <div class="spec-item"><span class="spec-label">Цвет</span><span class="spec-value">${car.color}</span></div>
+                        <div class="spec-item"><span class="spec-label">Двигатель</span><span class="spec-value">${car.engine}</span></div>
+                        <div class="spec-item"><span class="spec-label">Мощность</span><span class="spec-value">${car.power}</span></div>
+                        <div class="spec-item"><span class="spec-label">Разгон 0–100 км/ч</span><span class="spec-value">${car.accel}</span></div>
+                        <div class="spec-item"><span class="spec-label">Привод</span><span class="spec-value">${car.drive}</span></div>
+                        <div class="spec-item"><span class="spec-label">Коробка передач</span><span class="spec-value">${car.transmission}</span></div>
+                        <div class="spec-item"><span class="spec-label">Топливо</span><span class="spec-value">${car.fuel}</span></div>
+                        <div class="spec-item"><span class="spec-label">Владельцев по ПТС</span><span class="spec-value">${car.owners}</span></div>
+                        <div class="spec-item"><span class="spec-label">Комплектация</span><span class="spec-value">${car.equip}</span></div>
+                        <div class="spec-item"><span class="spec-label">ПТС</span><span class="spec-value">${car.pts}</span></div>
+                    </div>
+                    <div class="action-buttons">
+                        <button class="btn-dark" id="bookTestDriveBtn">🚗 Тест-драйв</button>
+                        <button class="btn-outline" id="consultBtn">💬 Консультация</button>
+                        <button class="btn-dark" id="bookOnlineBtn">💰 Бронировать</button>
+                    </div>
+                    <div class="similar-cars">
+                        <div class="similar-title">Похожие модели</div>
+                        <div class="similar-list" id="similarCarsList"></div>
+                    </div>
+                </div>
+            </div>
+        `;
+        setImageWithAutoExt(document.getElementById('carDetailImg'), 'images/', car.img);
+        let similar = modelsData.filter(m => m.type === car.type && m.id !== car.id);
+        if (similar.length < 4) {
+            const others = modelsData.filter(m => m.id !== car.id && !similar.includes(m)).slice(0, 4 - similar.length);
+            similar = similar.concat(others);
+        }
+        similar = similar.slice(0, 4);
+        const similarList = document.getElementById('similarCarsList');
+        similarList.innerHTML = '';
+        similar.forEach(sim => {
+            const item = document.createElement('div');
+            item.className = 'similar-item';
+            item.setAttribute('data-id', sim.id);
+            const img = document.createElement('img');
+            setImageWithAutoExt(img, 'images/', sim.img);
+            item.appendChild(img);
+            const span = document.createElement('span'); span.textContent = sim.name; item.appendChild(span);
+            const priceDiv = document.createElement('div'); priceDiv.className = 'similar-price'; priceDiv.textContent = sim.price; item.appendChild(priceDiv);
+            item.addEventListener('click', (e) => { const id = parseInt(item.dataset.id); if (id && id !== currentCarId) showCarDetail(id); });
+            similarList.appendChild(item);
+        });
+        document.getElementById('bookTestDriveBtn').onclick = () => {
+            document.getElementById('detailModal').classList.remove('active');
+            document.body.classList.remove('modal-open'); document.documentElement.classList.remove('modal-open');
+            document.getElementById('testdriveModal').classList.add('active');
+        };
+        document.getElementById('consultBtn').onclick = () => {
+            document.getElementById('detailModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+            document.documentElement.classList.remove('modal-open');
+            openChatBot();
+        };
+        document.getElementById('bookOnlineBtn').onclick = () => {
+            document.getElementById('detailModal').classList.remove('active');
+            document.body.classList.remove('modal-open');
+            document.documentElement.classList.remove('modal-open');
+            openBookingModal(car.name);
+        };
+    }
+
+    // Кредитный калькулятор
+    const loanAmount = document.getElementById('loanAmount');
+    const loanTerm = document.getElementById('loanTerm');
+    const loanRate = document.getElementById('loanRate');
+    const amountVal = document.getElementById('amountVal');
+    const termVal = document.getElementById('termVal');
+    const rateVal = document.getElementById('rateVal');
+    const monthlySpan = document.getElementById('monthlyPayment');
+    function updateCredit() {
+        if (!loanAmount) return;
+        const amount = parseInt(loanAmount.value);
+        const months = parseInt(loanTerm.value);
+        const rate = parseFloat(loanRate.value);
+        amountVal.textContent = amount.toLocaleString();
+        termVal.textContent = months;
+        rateVal.textContent = rate;
+        const monthlyRate = rate / 100 / 12;
+        if (monthlyRate === 0) monthlySpan.textContent = (amount / months).toLocaleString() + ' ₽';
+        else { const payment = amount * monthlyRate * Math.pow(1 + monthlyRate, months) / (Math.pow(1 + monthlyRate, months) - 1); monthlySpan.textContent = Math.round(payment).toLocaleString() + ' ₽'; }
+    }
+    if (loanAmount) { loanAmount.addEventListener('input', updateCredit); loanTerm.addEventListener('input', updateCredit); loanRate.addEventListener('input', updateCredit); updateCredit(); }
+
+    // Дилерская сеть
+    function displayDealers(latitude, longitude) {
+        const container = document.getElementById('dealersList');
+        let dealersWithDistance = dealers.map(d => {
+            const R = 6371;
+            const dLat = (d.lat - latitude) * Math.PI / 180;
+            const dLon = (d.lng - longitude) * Math.PI / 180;
+            const a = Math.sin(dLat/2)*Math.sin(dLat/2) + Math.cos(latitude*Math.PI/180)*Math.cos(d.lat*Math.PI/180)*Math.sin(dLon/2)*Math.sin(dLon/2);
+            const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+            const distance = R * c;
+            return { ...d, distance: distance.toFixed(1) };
+        });
+        dealersWithDistance.sort((a,b) => a.distance - b.distance);
+        container.innerHTML = dealersWithDistance.map(d => `<div class="dealer-item"><strong>${d.name}</strong><br>📍 ${d.address}<br>📞 ${d.phone}<br><span class="distance-info">📏 Расстояние: ${d.distance} км</span></div>`).join('');
+        showToast(`Найдено ${dealersWithDistance.length} дилеров`);
+    }
+    function initDealersModal() {
+        const container = document.getElementById('dealersList');
+        container.innerHTML = dealers.map(d => `<div class="dealer-item"><strong>${d.name}</strong><br>📍 ${d.address}<br>📞 ${d.phone}</div>`).join('');
+        const geoBtn = document.getElementById('getLocationBtn');
+        if (geoBtn) geoBtn.onclick = () => { if (navigator.geolocation) navigator.geolocation.getCurrentPosition(pos => displayDealers(pos.coords.latitude, pos.coords.longitude), err => showToast('Не удалось определить местоположение', true)); else showToast('Геолокация не поддерживается', true); };
+    }
+
+    // Обработчики меню и кнопок
+    document.querySelectorAll('.dropdown-menu a[data-filter]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); renderModels(link.getAttribute('data-filter')); document.getElementById('catalogSection').scrollIntoView({ behavior: 'smooth', block: 'start' }); }));
+    document.querySelectorAll('.dropdown-menu a[data-action]').forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); const action = link.getAttribute('data-action'); if (action === 'used') { renderUsedCars(); document.getElementById('usedPage').style.display = 'block'; } else if (action === 'accessories') { document.querySelector('.accessories-section').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else if (action === 'offers') { document.getElementById('offersGrid').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else if (action === 'service') { document.getElementById('serviceModal').classList.add('active'); } else if (action === 'financial') { document.getElementById('financialModal').classList.add('active'); } else if (action === 'dealers') { initDealersModal(); document.getElementById('dealersModal').classList.add('active'); } }));
+    document.getElementById('financialCreditBtn')?.addEventListener('click', () => { document.getElementById('financialModal').classList.remove('active'); document.getElementById('creditModal').classList.add('active'); updateCredit(); });
+    document.getElementById('financialLeasingBtn')?.addEventListener('click', () => { document.getElementById('financialModal').classList.remove('active'); document.getElementById('leasingModal').classList.add('active'); });
+    document.getElementById('financialInsuranceBtn')?.addEventListener('click', () => { document.getElementById('financialModal').classList.remove('active'); document.getElementById('insuranceModal').classList.add('active'); });
+    document.getElementById('creditBtn').onclick = () => { document.getElementById('creditModal').classList.add('active'); updateCredit(); };
+    document.getElementById('leasingBtn').onclick = () => document.getElementById('leasingModal').classList.add('active');
+    document.getElementById('insuranceBtn').onclick = () => document.getElementById('insuranceModal').classList.add('active');
+    window.closeBankModal = (id) => document.getElementById(id).classList.remove('active');
+
+    document.getElementById('serviceBtn').onclick = () => document.getElementById('serviceModal').classList.add('active');
+    document.getElementById('findDealerBtn').onclick = () => { initDealersModal(); document.getElementById('dealersModal').classList.add('active'); };
+    document.getElementById('testDriveBtn').onclick = () => document.getElementById('testdriveModal').classList.add('active');
+    document.getElementById('usedCarsBtn').onclick = () => { renderUsedCars(); document.getElementById('usedPage').style.display = 'block'; };
+    document.getElementById('usedFromBlockBtn').onclick = () => { renderUsedCars(); document.getElementById('usedPage').style.display = 'block'; };
+    document.getElementById('closeUsedBtn').onclick = () => document.getElementById('usedPage').style.display = 'none';
+    document.getElementById('closeDetailModalBtn').onclick = () => { document.getElementById('detailModal').classList.remove('active'); document.body.classList.remove('modal-open'); document.documentElement.classList.remove('modal-open'); };
+    document.getElementById('submitServiceBtn').onclick = () => { const n=document.getElementById('serviceName').value.trim(), p=document.getElementById('servicePhone').value.trim(); if(n&&p){ showToast(`✅ ${n}, запись оформлена`); document.getElementById('serviceModal').classList.remove('active'); } else showToast('❌ Заполните имя и телефон', true); };
+    document.getElementById('submitTestdriveBtn').onclick = () => { const n=document.getElementById('testdriveName').value.trim(), p=document.getElementById('testdrivePhone').value.trim(); if(n&&p){ showToast(`✅ ${n}, тест-драйв запланирован`); document.getElementById('testdriveModal').classList.remove('active'); } else showToast('❌ Заполните имя и телефон', true); };
+    document.getElementById('newSubmitFormBtn').onclick = () => { const n=document.getElementById('newFormName').value.trim(); if(n) showToast(`✅ Спасибо, ${n}! Заявка принята.`); else showToast('❌ Заполните имя', true); };
+    document.getElementById('authBtn').onclick = () => showToast('🔐 Регистрация в разработке');
+    document.getElementById('searchIcon').onclick = () => showToast('🔍 Поиск скоро');
+    document.getElementById('logoHome').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.getElementById('homeButton').onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelectorAll('.close-modal').forEach(btn => btn.onclick = () => btn.closest('.modal')?.classList.remove('active'));
+    document.getElementById('closeOfferDetailBtn')?.addEventListener('click', () => document.getElementById('offerDetailModal').classList.remove('active'));
+    document.querySelectorAll('.cat-btn').forEach(btn => btn.addEventListener('click', () => { document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('active')); btn.classList.add('active'); renderAccessories(btn.getAttribute('data-cat')); }));
+
+    // Слайдер
+    let slides = document.querySelectorAll('.slide'), curIdx = 0, interval;
+    const controlsDiv = document.getElementById('sliderControls');
+    if (controlsDiv && slides.length) {
+        slides.forEach((_, i) => { let dot = document.createElement('div'); dot.classList.add('slider-dot'); if(i===0) dot.classList.add('active-dot'); dot.onclick = () => goToSlide(i); controlsDiv.appendChild(dot); });
+        function goToSlide(i) { slides[curIdx].classList.remove('active'); slides[i].classList.add('active'); document.querySelectorAll('.slider-dot')[curIdx].classList.remove('active-dot'); document.querySelectorAll('.slider-dot')[i].classList.add('active-dot'); curIdx = i; resetInterval(); }
+        function nextSlide() { goToSlide((curIdx+1)%slides.length); }
+        function resetInterval() { clearInterval(interval); interval = setInterval(nextSlide, 5000); }
+        resetInterval();
+    }
+    document.querySelectorAll('.btn-bmw').forEach(btn => btn.onclick = () => showToast('Исследуйте мир BMW'));
+
+    // Инициализация
+    initChatBot();
+    renderAccessories('wheels');
+    renderModels('all');
+    renderOffers();
+    renderUsedCars();
+    renderServiceNews();
+    renderReviews();
+    const heroSlides = document.querySelectorAll('.slide');
+    if (heroSlides.length >= 2) {
+        setImageWithAutoExt(heroSlides[0], 'images/', fileNames.hero1);
+        setImageWithAutoExt(heroSlides[1], 'images/', fileNames.hero2);
+    }
+</script>
+</body>
+</html>
